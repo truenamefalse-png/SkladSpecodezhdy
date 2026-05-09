@@ -1,0 +1,67 @@
+﻿<Page x:Class="SkladSpecodezhdy.Pages.IssuePage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:sys="clr-namespace:System;assembly=mscorlib"
+      Title="Выдача и возврат спецодежды">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Форма выдачи -->
+        <Border Grid.Row="0" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Оформление выдачи" FontWeight="Bold" Margin="0,0,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="5">
+                        <TextBlock Text="Сотрудник"/>
+                        <ComboBox x:Name="cmbEmployee" DisplayMemberPath="FullName" SelectedValuePath="Id"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="5">
+                        <TextBlock Text="Спецодежда"/>
+                        <ComboBox x:Name="cmbClothing" DisplayMemberPath="Name" SelectedValuePath="Id"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="5">
+                        <TextBlock Text="Дата"/>
+                        <DatePicker x:Name="dpIssueDate" SelectedDate="{x:Static sys:DateTime.Now}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Margin="5">
+                        <TextBlock Text="Кол-во"/>
+                        <TextBox x:Name="txtIssueQty" Width="60" Text="1" />
+                    </StackPanel>
+                    <Button Grid.Column="4" Content="Выдать" Width="80" Height="25" Margin="5,20,5,0"
+                            Click="btnIssue_Click"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Таблица выдач -->
+        <DataGrid Grid.Row="1" x:Name="dgIssues" AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Сотрудник" Binding="{Binding EmployeeName}"/>
+                <DataGridTextColumn Header="Спецодежда" Binding="{Binding ClothingName}"/>
+                <DataGridTextColumn Header="Дата выдачи" Binding="{Binding IssueDate, StringFormat=d}"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}"/>
+                <DataGridTextColumn Header="Дата возврата" Binding="{Binding ReturnDate, StringFormat=d}"/>
+                <DataGridTemplateColumn Header="Действие">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <Button Content="Возврат" Click="btnReturn_Click"
+                                    Tag="{Binding Id}"
+                                    IsEnabled="{Binding ReturnDate, Converter={StaticResource NullToBoolConverter}}"/>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Page>

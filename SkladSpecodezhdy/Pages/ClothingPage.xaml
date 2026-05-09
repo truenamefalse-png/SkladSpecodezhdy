@@ -1,0 +1,64 @@
+﻿<Page x:Class="SkladSpecodezhdy.Pages.ClothingPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Номенклатура спецодежды">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Панель редактирования / добавления -->
+        <Border Grid.Row="0" BorderBrush="Gray" BorderThickness="1" Padding="10" Margin="0,0,0,10">
+            <StackPanel>
+                <TextBlock Text="Добавить / изменить позицию" FontWeight="Bold" Margin="0,0,0,5"/>
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0" Margin="5">
+                        <TextBlock Text="Название"/>
+                        <TextBox x:Name="txtName" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="1" Margin="5">
+                        <TextBlock Text="Размер"/>
+                        <TextBox x:Name="txtSize" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2" Margin="5">
+                        <TextBlock Text="Количество"/>
+                        <TextBox x:Name="txtQuantity" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="3" Margin="5">
+                        <TextBlock Text="Норма (мес.)"/>
+                        <TextBox x:Name="txtNorm" />
+                    </StackPanel>
+                </Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+                    <Button x:Name="btnAdd" Content="Добавить" Width="80" Click="btnAdd_Click" Margin="5"/>
+                    <Button x:Name="btnUpdate" Content="Сохранить" Width="80" Click="btnUpdate_Click" Margin="5"/>
+                    <Button x:Name="btnCancel" Content="Отмена" Width="80" Click="btnCancel_Click" Margin="5"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Таблица номенклатуры -->
+        <DataGrid Grid.Row="2" x:Name="dgClothing" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionChanged="dgClothing_SelectionChanged">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}"/>
+                <DataGridTextColumn Header="Название" Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Размер" Binding="{Binding Size}"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}"/>
+                <DataGridTextColumn Header="Норма (мес.)" Binding="{Binding Norm}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="5">
+            <Button Content="Удалить выбранное" Width="120" Click="btnDelete_Click"/>
+        </StackPanel>
+    </Grid>
+</Page>

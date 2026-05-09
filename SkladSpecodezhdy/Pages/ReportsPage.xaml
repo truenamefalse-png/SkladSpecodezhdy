@@ -1,0 +1,34 @@
+﻿<Page x:Class="SkladSpecodezhdy.Pages.ReportsPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Отчёты">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Grid.Column="0" Header="Остатки на складе" Margin="5">
+            <DataGrid x:Name="dgStock" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}"/>
+                    <DataGridTextColumn Header="Размер" Binding="{Binding Size}"/>
+                    <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}"/>
+                    <DataGridTextColumn Header="Норма (мес.)" Binding="{Binding Norm}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+
+        <GroupBox Grid.Column="1" Header="История выдач" Margin="5">
+            <DataGrid x:Name="dgHistory" AutoGenerateColumns="False" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Сотрудник" Binding="{Binding EmployeeName}"/>
+                    <DataGridTextColumn Header="Спецодежда" Binding="{Binding ClothingName}"/>
+                    <DataGridTextColumn Header="Дата выдачи" Binding="{Binding IssueDate, StringFormat=d}"/>
+                    <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}"/>
+                    <DataGridTextColumn Header="Возвращена" Binding="{Binding ReturnDate, StringFormat=d}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </GroupBox>
+    </Grid>
+</Page>
